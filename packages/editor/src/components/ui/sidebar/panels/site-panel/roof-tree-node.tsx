@@ -163,13 +163,13 @@ function RoofSegmentTreeNode({
   const handlePointerDown = useCallback(
     (e: React.PointerEvent) => {
       if (e.button !== 0) return
-      const label = `${node.roofType.charAt(0).toUpperCase() + node.roofType.slice(1)} (${node.width.toFixed(1)}×${node.depth.toFixed(1)}m)`
+      const label = `${(node.roofType ?? 'gable').charAt(0).toUpperCase() + (node.roofType ?? 'gable').slice(1)} (${(node.width ?? 0).toFixed(1)}×${(node.depth ?? 0).toFixed(1)}m)`
       startDrag(node.id, node.type, node.parentId as string, label, e.clientX, e.clientY)
     },
     [node.id, node.type, node.parentId, node.roofType, node.width, node.depth, startDrag],
   )
 
-  const defaultName = `${node.roofType.charAt(0).toUpperCase() + node.roofType.slice(1)} (${node.width.toFixed(1)}x${node.depth.toFixed(1)}m)`
+  const defaultName = `${(node.roofType ?? 'gable').charAt(0).toUpperCase() + (node.roofType ?? 'gable').slice(1)} (${(node.width ?? 0).toFixed(1)}x${(node.depth ?? 0).toFixed(1)}m)`
 
   return (
     <div data-drop-child={node.id}>

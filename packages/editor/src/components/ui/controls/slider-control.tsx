@@ -30,7 +30,7 @@ export function SliderControl({
   const [isEditing, setIsEditing] = useState(false)
   const [isDragging, setIsDragging] = useState(false)
   const [isHovered, setIsHovered] = useState(false)
-  const [inputValue, setInputValue] = useState(value.toFixed(precision))
+  const [inputValue, setInputValue] = useState((value ?? 0).toFixed(precision))
 
   // Track the original value and bounds when dragging starts
   const [dragStartValue, setDragStartValue] = useState<number | null>(null)
@@ -52,7 +52,7 @@ export function SliderControl({
 
   useEffect(() => {
     if (!isEditing) {
-      setInputValue(value.toFixed(precision))
+      setInputValue((value ?? 0).toFixed(precision))
     }
   }, [value, precision, isEditing])
 
@@ -177,7 +177,7 @@ export function SliderControl({
 
   const handleValueClick = useCallback(() => {
     setIsEditing(true)
-    setInputValue(value.toFixed(precision))
+    setInputValue((value ?? 0).toFixed(precision))
   }, [value, precision])
 
   const handleInputChange = useCallback((e: React.ChangeEvent<HTMLInputElement>) => {
@@ -187,7 +187,7 @@ export function SliderControl({
   const submitValue = useCallback(() => {
     const numValue = Number.parseFloat(inputValue)
     if (Number.isNaN(numValue)) {
-      setInputValue(value.toFixed(precision))
+      setInputValue((value ?? 0).toFixed(precision))
     } else {
       onChange(clamp(Number.parseFloat(numValue.toFixed(precision))))
     }
@@ -203,18 +203,18 @@ export function SliderControl({
       if (e.key === 'Enter') {
         submitValue()
       } else if (e.key === 'Escape') {
-        setInputValue(value.toFixed(precision))
+        setInputValue((value ?? 0).toFixed(precision))
         setIsEditing(false)
       } else if (e.key === 'ArrowUp') {
         e.preventDefault()
         const newV = clamp(value + step)
         onChange(newV)
-        setInputValue(newV.toFixed(precision))
+        setInputValue((newV ?? 0).toFixed(precision))
       } else if (e.key === 'ArrowDown') {
         e.preventDefault()
         const newV = clamp(value - step)
         onChange(newV)
-        setInputValue(newV.toFixed(precision))
+        setInputValue((newV ?? 0).toFixed(precision))
       }
     },
     [submitValue, value, precision, step, clamp, onChange],
@@ -321,7 +321,7 @@ export function SliderControl({
             onClick={handleValueClick}
           >
             <span className="font-mono tabular-nums tracking-tight">
-              {Number(value.toFixed(precision)).toFixed(precision)}
+              {Number((value ?? 0).toFixed(precision)).toFixed(precision)}
             </span>
             {unit && <span className="ml-[1px] text-muted-foreground">{unit}</span>}
           </div>

@@ -27,7 +27,7 @@ export function NumberInput({
 }: NumberInputProps) {
   const [isEditing, setIsEditing] = useState(false)
   const [isDragging, setIsDragging] = useState(false)
-  const [inputValue, setInputValue] = useState(value.toFixed(precision))
+  const [inputValue, setInputValue] = useState((value ?? 0).toFixed(precision))
   const startXRef = useRef(0)
   const startValueRef = useRef(0)
   const labelRef = useRef<HTMLDivElement>(null)
@@ -100,7 +100,7 @@ export function NumberInput({
 
   const handleValueClick = useCallback(() => {
     setIsEditing(true)
-    setInputValue(value.toFixed(precision))
+    setInputValue((value ?? 0).toFixed(precision))
   }, [value, precision])
 
   const handleInputChange = useCallback((e: React.ChangeEvent<HTMLInputElement>) => {
@@ -124,7 +124,7 @@ export function NumberInput({
         }
         setIsEditing(false)
       } else if (e.key === 'Escape') {
-        setInputValue(value.toFixed(precision))
+        setInputValue((value ?? 0).toFixed(precision))
         setIsEditing(false)
       }
     },
@@ -177,7 +177,7 @@ export function NumberInput({
           >
             <NumberFlow
               format={{ minimumFractionDigits: precision, maximumFractionDigits: precision }}
-              value={Number(value.toFixed(precision))}
+              value={Number((value ?? 0).toFixed(precision))}
             />
           </div>
         )}
